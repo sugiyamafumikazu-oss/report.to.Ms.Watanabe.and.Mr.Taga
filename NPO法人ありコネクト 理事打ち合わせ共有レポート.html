@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPO法人ありコネクト 理事打ち合わせ共有レポート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+      Tier 3 Utilitarian · Legal & operational meeting brief ·
+      Compact answer-first hero with inline date emphasis ·
+      Section order: Hero -> Financial & Useful-Expense Defense -> Building & Zoning Context -> Organization & Liquidation -> Evidence & Legal Pathways -> Next Actions ·
+      Fonts: Noto Sans JP + IBM Plex Sans + IBM Plex Mono ·
+      Palette: Cool technical paper (#F7F8FA), ink (#111827), deep cobalt accent (#1D4ED8 / #1E3A8A), deep amber secondary (#B45309 / #78350F) ·
+      Image radius: 0 (no raster images) ·
+      Emphasis moment: Next meeting date/time in hero ·
+      Signature element: Full-bleed action & schedule band ·
+      Chart types: Horizontal SVG bar chart (financial structure), clean 3-step SVG legal pathway flow
+    */
+    :root {
+      --paper: #F7F8FA;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #B45309;
+      --accent-2-text: #78350F;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    .page {
+      padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+    .col-8 { grid-column: 1 / span 8; }
+    .col-4-left { grid-column: 1 / span 4; }
+    .col-8-right { grid-column: 5 / span 8; }
+    .col-6-left { grid-column: 1 / span 6; }
+    .col-6-right { grid-column: 7 / span 6; }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 48px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-family: "IBM Plex Sans", "Noto Sans JP", sans-serif;
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .deck {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--ink2);
+      max-width: 64ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hair);
+      align-items: baseline;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta-label {
+      font-size: 13px;
+      color: var(--mute);
+      font-weight: 500;
+    }
+
+    .hero-meta-value {
+      font-size: 16px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .emphasis-time {
+      font-family: "IBM Plex Sans", "Noto Sans JP", sans-serif;
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .sec {
+      padding-top: 64px;
+    }
+
+    .sec-divider {
+      border-top: 1px solid var(--hair);
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: clamp(24px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Open multi-column strips */
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .strip-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .strip-item {
+      border-top: 1px solid var(--hair);
+      padding-top: 16px;
+    }
+
+    .strip-item-accent {
+      border-top: 2px solid var(--accent);
+      padding-top: 16px;
+    }
+
+    .strip-item-warn {
+      border-top: 2px solid var(--accent-2);
+      padding-top: 16px;
+    }
+
+    /* Lists */
+    ul.clean-list, ol.num-list {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 12px;
+      color: var(--ink2);
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+    }
+
+    ol.num-list {
+      counter-reset: item;
+    }
+
+    ol.num-list li {
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 14px;
+      color: var(--ink2);
+      counter-increment: item;
+    }
+
+    ol.num-list li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-text);
+    }
+
+    /* Figures & SVG */
+    figure {
+      margin: 32px 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Open Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 24px 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    thead th {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mute);
+      padding: 10px 16px 10px 0;
+      border-bottom: 2px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      vertical-align: top;
+    }
+
+    tbody td.num {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    tbody td.accent-val {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    tbody td.warn-val {
+      color: var(--accent-2-text);
+      font-weight: 600;
+    }
+
+    /* Pull quote / Callout */
+    .callout {
+      margin: 32px 0;
+      padding: 8px 0 8px 24px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .callout p {
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .callout-note {
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* Full-bleed band (max 1) */
+    .band {
+      margin: 64px calc(clamp(24px, 10.4vw, 112px) * -1) 0;
+      padding: 56px clamp(24px, 10.4vw, 112px);
+      background-color: #111827;
+      color: #F9FAFB;
+    }
+
+    .band h2 {
+      color: #F9FAFB;
+    }
+
+    .band p {
+      color: #E5E7EB;
+    }
+
+    .band thead th {
+      color: #D1D5DB;
+      border-bottom: 2px solid #9CA3AF;
+    }
+
+    .band tbody td {
+      color: #F3F4F6;
+      border-bottom: 1px solid #374151;
+    }
+
+    .band tbody td.num {
+      color: #93C5FD;
+    }
+
+    .band strong {
+      color: #FFFFFF;
+    }
+
+    .footer-note {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hair);
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    @media (max-width: 900px) {
+      .col-8, .col-4-left, .col-8-right, .col-6-left, .col-6-right {
+        grid-column: 1 / -1;
+      }
+      .strip-3, .strip-2 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .col-4-left {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="hero">
+      <h1>8日の総会に向けた防御戦略と証拠保全を最優先に進める</h1>
+      <p class="deck">
+        NPO法人ありコネクトの運営継続が困難となった現状を踏まえ、2026年12月4日に杉山・渡邉良美理事長・多家理事の3名で協議した内容の共有レポートです。大家である高田康子氏および高嶋氏側からの責任追及に備え、資金・有益費の整理、防犯カメラ映像の保全、弁護士への引き合わせを急ぎます。
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">次回 対面対策会議（証拠保全・想定問答策定）</span>
+          <span class="emphasis-time">12月5日（土）10:00〜</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">集合場所</span>
+          <span class="hero-meta-value">杉山事務所（ネクシオ 3階）</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">出席者</span>
+          <span class="hero-meta-value">渡邉良美理事長・多家理事・杉山</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FINANCIAL & USEFUL EXPENSES -->
+    <section class="sec">
+      <div class="grid">
+        <div class="col-full">
+          <h2>資金・債務の全体像と「有益費」による反論の柱</h2>
+          <p class="measure">
+            8日の社員総会等において、先方（高田康子氏・高嶋氏側）は「法人が立ち行かなくなった責任」や「これまで費消した資金の弁済」、さらには多家氏が連帯保証人となっている賃貸借契約（極度額2,500万円）の支払いを迫ってくる可能性が高いと見込まれます。これに対し、建物に付帯する設備費は本来大家が負担すべき<strong>「有益費」</strong>であることを明確に整理し、反論の軸を固めます。
+          </p>
+
+          <figure>
+            <div class="fig-title">公庫融資800万円のうち約500万円を費消し、建物付帯設備の有益費が主要な反論材料となる</div>
+            <svg viewBox="0 0 700 370" width="100%" role="img" aria-label="NPO法人ありコネクトの主な資金・債務・連帯保証上限の金額比較">
+              <!-- Gridlines -->
+              <line x1="210" y1="30" x2="210" y2="310" stroke="#9CA3AF" stroke-width="1.5" />
+              <line x1="340" y1="30" x2="340" y2="310" stroke="#D1D5DB" stroke-width="1" />
+              <line x1="470" y1="30" x2="470" y2="310" stroke="#D1D5DB" stroke-width="1" />
+              <line x1="600" y1="30" x2="600" y2="310" stroke="#D1D5DB" stroke-width="1" />
+
+              <!-- Axis labels -->
+              <text x="210" y="335" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">0円</text>
+              <text x="340" y="335" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">300万円</text>
+              <text x="470" y="335" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">600万円</text>
+              <text x="600" y="335" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">900万円</text>
+
+              <!-- Row 1: 公庫融資総額 800万円 (width: 800/900 * 390 = 346.7) -->
+              <text x="196" y="64" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827" text-anchor="end">日本政策金融公庫 融資</text>
+              <rect x="210" y="45" width="347" height="28" fill="#1D4ED8" />
+              <text x="567" y="64" font-family="IBM Plex Mono, Noto Sans JP, monospace" font-size="14" font-weight="500" fill="#1E3A8A">800万円</text>
+
+              <!-- Row 2: うち費消済み 約500万円 (500/900 * 390 = 216.7) -->
+              <text x="196" y="120" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827" text-anchor="end">うち費消済み（人件費等）</text>
+              <rect x="210" y="101" width="217" height="28" fill="#4B5563" />
+              <text x="437" y="120" font-family="IBM Plex Mono, Noto Sans JP, monospace" font-size="14" font-weight="500" fill="#111827">約500万円</text>
+
+              <!-- Row 3: うち残高 300数十万円 (320/900 * 390 = 138.7) -->
+              <text x="196" y="176" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827" text-anchor="end">公庫融資 残高</text>
+              <rect x="210" y="157" width="139" height="28" fill="#60A5FA" />
+              <text x="359" y="176" font-family="IBM Plex Mono, Noto Sans JP, monospace" font-size="14" font-weight="500" fill="#1E3A8A">300数十万円</text>
+
+              <!-- Row 4: 渡邉理事長 自己資金 100万円 (100/900 * 390 = 43.3) -->
+              <text x="196" y="232" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827" text-anchor="end">渡邉理事長 拠出金</text>
+              <rect x="210" y="213" width="43" height="28" fill="#1D4ED8" />
+              <text x="263" y="232" font-family="IBM Plex Mono, Noto Sans JP, monospace" font-size="14" font-weight="500" fill="#1E3A8A">100万円</text>
+
+              <!-- Row 5: 有益費関連（コチデン約105万・日成防災等約100万 = 約205万円）(205/900 * 390 = 88.8) -->
+              <text x="196" y="288" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827" text-anchor="end">有益費関連（設備・防災等）</text>
+              <rect x="210" y="269" width="89" height="28" fill="#B45309" />
+              <text x="309" y="288" font-family="IBM Plex Mono, Noto Sans JP, monospace" font-size="14" font-weight="500" fill="#78350F">約205万円</text>
+            </svg>
+            <figcaption>単位：万円。有益費関連は、初期支出の日成防災（約50万円）・防犯カメラ（計約100万円）と、未払のコチデン（エアコン・電球等、約105万円）の合算目安。なお、別途「賃貸借契約の連帯保証（極度額2,500万円）」が存在する。</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>金額目安</th>
+                  <th>現状と法的論点・対応方針</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>日本政策金融公庫 融資</strong></td>
+                  <td class="num">800万円<br>（残300数十万円）</td>
+                  <td>約500万円を費消済み。主な使途は人件費と家賃であり、大部分の内訳は把握済み。初期に日成防災（約50万円）と高田氏要望の防犯カメラ設置で計約100万円を支出した。</td>
+                </tr>
+                <tr>
+                  <td><strong>渡邉理事長 拠出金</strong></td>
+                  <td class="num accent-val">100万円</td>
+                  <td>公庫融資の自己資金要件として融資前に個人口座から静岡銀行へ振込（融資と合わせ計900〜910万円）。金銭消費貸借契約書は未締結。高田氏は事前に承知していたはずだが、後から「理事会に諮るべきだった」と叱責してきた。</td>
+                </tr>
+                <tr>
+                  <td><strong>コチデン 未払債務</strong></td>
+                  <td class="num warn-val">約105万円</td>
+                  <td>エアコン（発注済み・未設置）および電球交換等の費用。今後、渡邉理事長宅へ請求書が届く予定。建物の<strong>有益費</strong>（大家の持ち物となる費用）にあたるため、返品・返金交渉または大家負担の主張材料とする。</td>
+                </tr>
+                <tr>
+                  <td><strong>日成防災・消防設備費</strong></td>
+                  <td class="num warn-val">約50万円</td>
+                  <td>許認可取得のために法人手持ち金から支出済み。本来は事業用物件として大家側が整備・負担すべき<strong>有益費</strong>であり、先方からの損失請求に対する反論材料となる。</td>
+                </tr>
+                <tr>
+                  <td><strong>賃貸借契約 連帯保証</strong><br>（保証人：多家氏）</td>
+                  <td class="num warn-val">極度額 2,500万円</td>
+                  <td>総会等で全額請求を迫られる恐れがある。弁護士への事前相談では、<strong>公序良俗違反で契約自体が無効なら負担なし</strong>、契約内容の一部問題として処理される場合でも<strong>賃料2年分（720万円）</strong>が上限となる見込み。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BUILDING & ZONING -->
+    <section class="sec sec-divider">
+      <div class="grid">
+        <div class="col-4-left">
+          <h2>一般住宅として建築した経緯が大家側の責任を裏付ける</h2>
+        </div>
+        <div class="col-8-right">
+          <p class="measure">
+            ホームの建物は、当初から自立援助ホームとして使用する前提で、元大手企業設計士である高嶋氏が自由設計を行い、アイダ設計（アイダホーム）で建築されました。しかし、建築確認申請の段階で大家の高田康子氏が税金や設備費を抑えるために<strong>「一般住宅」として申請・建築した</strong>ことが、その後の許認可トラブルと過度な設備負担の発端となっています。
+          </p>
+          <div class="strip-2">
+            <div class="strip-item-warn">
+              <h3>用途地域の制限と消防設備の欠如</h3>
+              <p>
+                物件所在地は「第一種低層住居専用地域」であり、県の認可申請時に事業所への用途変更ができないことが判明して大騒ぎとなった。一般住宅として建てたため、避難経路の誘導灯などの事業用消防設備も一切未整備のまま引き渡され、法人が後から費用を負担せざるを得なくなった。
+              </p>
+            </div>
+            <div class="strip-item">
+              <h3>建築費の融資と関係者の資金構造</h3>
+              <p>
+                高田氏側（燃料関係）は三島信用金庫 三島谷田支店から融資を受けて建築費を業者へ支払い済みとみられ、家賃収入から月々約15万円を返済している状況。高嶋氏は「ボランティアで設計した」と主張しているが、建築業者への支払いは融資実行時点で完了していると推測される。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ORGANIZATION & LIQUIDATION -->
+    <section class="sec sec-divider">
+      <div class="grid">
+        <div class="col-full">
+          <h2>役員・社員の現状と法人解散に向けた2つの道筋</h2>
+          <p class="measure">
+            法人の意思決定と今後の清算手続きにあたっては、現在の社員数や関係者の法的立場を正確に押さえておく必要があります。特に高田康子氏は理事でも社員でもなく「債権者（大家）」の立場に身を置いており、渡邉理事長・多家理事に清算責任や債務を押し付けようとする構図が鮮明になっています。
+          </p>
+          <div class="strip-3">
+            <div class="strip-item">
+              <h3>大窪真理氏らの退任と社員数要件</h3>
+              <p>
+                立ち上げメンバーの大窪真理氏（元監事・社員）と娘氏（元理事）は先々週に辞任届をホームへ提出済み。渡邉理事長へ直接届いていないもののホーム長・高嶋氏ら複数の目に触れており、LINEでデータも受領した。2名の退会により<strong>社員が8名</strong>となり、NPO法上の「10名以上」の要件を満たさない状態となっている。
+              </p>
+            </div>
+            <div class="strip-item">
+              <h3>大窪氏の立場は「最初の被害者」</h3>
+              <p>
+                大窪氏は9月頃から数ヶ月間、高田氏からの恫喝を受け続けメンタル不調で離れた被害者。高田氏から渡邉理事長との連絡を禁じられ怒鳴られた経緯から表向きは距離を置いて演じていたが、心情的には完全に渡邉氏・多家氏側である。
+              </p>
+            </div>
+            <div class="strip-item-accent">
+              <h3>解散手続きと未払給与・報酬</h3>
+              <p>
+                財産で完済できない場合は<strong>「破産手続き」</strong>、債権放棄により債務超過を解消できる場合は<strong>「通常清算（原則として理事が清算人）」</strong>となる。労災手続き済みのため、破産に伴う最終給与（1月分）の未払は<strong>労災の立替払制度で8割が保護</strong>される。多家氏の理事報酬減額分（未払10万円）は時効が5年あるため急ぐ必要はなく、解散時期と弁護士方針を踏まえて判断する。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EVIDENCE & LEGAL PATHWAYS -->
+    <section class="sec sec-divider">
+      <div class="grid">
+        <div class="col-full">
+          <h2>防犯カメラ映像の保全と刑事・民事の法的対応</h2>
+          <p class="measure">
+            8日の総会では、多家氏を参加させない状況を作り、渡邉理事長お一人をやり玉に挙げて責任を了承させようとする動きが警戒されます。対抗カードとして、<strong>29日18時以降の恫喝現場の防犯カメラ映像</strong>と<strong>理事会議事録</strong>（多家氏保持）を確実に保全します。
+          </p>
+
+          <div class="callout">
+            <p>「社内の映像持ち出しを責められるのでは」という懸念には、公益通報制度の趣旨が当てはまります。</p>
+            <div class="callout-note">
+              恫喝行為は傷害罪・傷害未遂に該当し得るものであり、犯罪に類する証拠の確保によって不利益を被るべきではない。現在リモート閲覧できるのはパスワードを知る渡邉理事長のみ（閲覧・抽出履歴は残らない見込み）であり、1人での視聴は精神的負担が大きいため、明日10時に杉山事務所にて同席のうえ保全する。
+            </div>
+          </div>
+
+          <figure>
+            <div class="fig-title">証拠保全から弁護士選任を経て、刑事告訴と民事損害賠償請求を段階的に組み合わせる</div>
+            <svg viewBox="0 0 700 175" width="100%" role="img" aria-label="証拠保全から刑事・民事対応までの3ステップの流れ">
+              <!-- Step 1 -->
+              <line x1="10" y1="20" x2="205" y2="20" stroke="#1D4ED8" stroke-width="3" />
+              <text x="10" y="48" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A" font-weight="500">STEP 1 · 12月5日</text>
+              <text x="10" y="76" font-family="Noto Sans JP, sans-serif" font-size="16" font-weight="700" fill="#111827">証拠保全と想定問答</text>
+              <text x="10" y="102" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">29日18時以降の防犯映像を</text>
+              <text x="10" y="122" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">確保し、8日総会に向けた</text>
+              <text x="10" y="142" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">抗弁（有益費等）を準備</text>
+
+              <!-- Arrow 1 -->
+              <line x1="215" y1="70" x2="240" y2="70" stroke="#9CA3AF" stroke-width="1.5" />
+              <polygon points="240,65 248,70 240,75" fill="#9CA3AF" />
+
+              <!-- Step 2 -->
+              <line x1="255" y1="20" x2="450" y2="20" stroke="#1D4ED8" stroke-width="3" />
+              <text x="255" y="48" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A" font-weight="500">STEP 2 · 弁護士引き合わせ</text>
+              <text x="255" y="76" font-family="Noto Sans JP, sans-serif" font-size="16" font-weight="700" fill="#111827">被害届・刑事告訴の検討</text>
+              <text x="255" y="102" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">傷害罪・傷害未遂等で警察</text>
+              <text x="255" y="122" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">へ届出。受理・逮捕時は最</text>
+              <text x="255" y="142" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">大20日間勾留（示談or起訴）</text>
+
+              <!-- Arrow 2 -->
+              <line x1="460" y1="70" x2="485" y2="70" stroke="#9CA3AF" stroke-width="1.5" />
+              <polygon points="485,65 493,70 485,75" fill="#9CA3AF" />
+
+              <!-- Step 3 -->
+              <line x1="500" y1="20" x2="690" y2="20" stroke="#B45309" stroke-width="3" />
+              <text x="500" y="48" font-family="IBM Plex Mono, monospace" font-size="13" fill="#78350F" font-weight="500">STEP 3 · 民事・法人清算</text>
+              <text x="500" y="76" font-family="Noto Sans JP, sans-serif" font-size="16" font-weight="700" fill="#111827">損害賠償請求と解散整理</text>
+              <text x="500" y="102" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">刑事罰とは別に民事の不法</text>
+              <text x="500" y="122" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">行為責任（4名の連帯債務）</text>
+              <text x="500" y="142" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">を追及し、法人清算を進める</text>
+            </svg>
+            <figcaption>先方とは弁護士を一本化できない可能性が高いため、杉山より知人の弁護士を紹介し、お二人の心労を抑えつつ専門的に対応する方針。</figcaption>
+          </figure>
+
+          <div class="strip-2">
+            <div>
+              <h3>民事「不法行為に基づく損害賠償請求」の5要件</h3>
+              <p>原告（渡邉氏・多家氏）側で立証すべき要件は、現状の事実関係から概ね成立する見込みです。</p>
+              <ol class="num-list">
+                <li><strong>権利侵害</strong>：平穏に生活する権利（生存権・幸福追求権等）が脅かされている。</li>
+                <li><strong>損害の発生</strong>：精神的不調によるメンタルクリニック通院費・医療費・交通費・時間的損失、今後の就労困難。</li>
+                <li><strong>因果関係</strong>：高田氏・高嶋氏らによる恫喝行為が直接の原因となり通院に至ったこと。</li>
+                <li><strong>加害者の故意・過失</strong>：4人で寄ってたかって業務外の事柄まで恫喝しており、防犯映像により「故意」の立証が可能。</li>
+                <li><strong>加害者の責任能力</strong>：29日の現場に居合わせた<strong>4名（高田康子氏、高田氏ご主人、高嶋氏ご夫妻）</strong>に責任能力があり、4名による連帯債務となる。</li>
+              </ol>
+            </div>
+            <div>
+              <h3>今後の見通しと留意点</h3>
+              <ul class="clean-list">
+                <li><strong>和解と徹底抗戦の両面想定</strong>：高田康子氏は議員であるため事を大きくしたくなく和解を求めてくる可能性もあるが、最悪のケース（徹底抗戦）を想定して厳しめに準備する。</li>
+                <li><strong>民事回収のリスク</strong>：刑事罰（懲役・罰金）を受けても民事の損害賠償義務は残るが、相手方が資力不足や破産に至ると回収が困難になるため、刑事と民事のタイミングは弁護士と精査する。</li>
+                <li><strong>心身のケアを最優先に</strong>：四面楚歌の状況に置かれれば誰でも体調を崩すものであり、ご自身を責めず、法的対応は弁護士に委ねて負担を軽減していく。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-BLEED BAND: ACTION PLAN -->
+    <section class="band">
+      <div class="grid">
+        <div class="col-full">
+          <h2>明日10時からの対策会議と今後のアクションプラン</h2>
+          <p class="measure">
+            8日の総会当日まで残された日数が限られているため、明日（土曜日・事務スタッフ不在のためプライバシー確保可能）の午前10時より具体的な証拠保全と反論整理に着手します。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>担当</th>
+                  <th>実施事項</th>
+                  <th>期限・日時</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>全員</strong><br>（渡邉・多家・杉山）</td>
+                  <td>対面対策会議：29日18時以降の防犯カメラ映像の確保、8日に向けた想定問答・抗弁の策定<br>場所：杉山事務所（ネクシオ 3階）</td>
+                  <td class="num">12月5日（土）10:00〜</td>
+                </tr>
+                <tr>
+                  <td><strong>杉山</strong></td>
+                  <td>解散を前提とした債権債務の考え方、建物および有益費の認定範囲の調査・レポート報告</td>
+                  <td class="num">12月5日（土）10:00まで</td>
+                </tr>
+                <tr>
+                  <td><strong>杉山</strong></td>
+                  <td>渡邉理事長・多家理事への知人弁護士の紹介・引き合わせ調整</td>
+                  <td class="num">随時調整</td>
+                </tr>
+                <tr>
+                  <td><strong>渡邉理事長・多家理事</strong></td>
+                  <td>追加で思い出した事実関係や懸念事項があれば、グループLINEへ随時追記</td>
+                  <td class="num">随時</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      NPO法人ありコネクト 理事打ち合わせ共有レポート（2026年12月4日実施分・関係者限）
+    </footer>
+
+  </main>
+</body>
+</html>
